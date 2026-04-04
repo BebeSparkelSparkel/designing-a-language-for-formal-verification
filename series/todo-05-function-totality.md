@@ -1,6 +1,4 @@
-# Draft
-
-# Designing a Language for Formal Verification: Function Totality
+# TODO: Designing a Language for Formal Verification: Function Totality
 
 Proving function totality.
 

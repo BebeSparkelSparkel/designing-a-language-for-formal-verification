@@ -1,6 +1,4 @@
-# Draft
-
-# Designing a Language for Formal Verification: Constructing Predicates
+# DRAFT: Designing a Language for Formal Verification: Constructing Predicates
 
 introduction
 

@@ -1,6 +1,4 @@
-# Draft
-
-# Designing a Language for Formal Verification: Tactics as Proof
+# DRAFT: Designing a Language for Formal Verification: Tactics as Proof
 
 In [Core Elements](https://github.com/BebeSparkelSparkel/designing-a-language-for-formal-verification/blob/master/series/01-core-elements.md)
 and [Propositions from Subjects and Predicates](https://github.com/BebeSparkelSparkel/designing-a-language-for-formal-verification/blob/master/series/02-propositions-from-subjects-and-predicates.md),
@@ -119,22 +117,33 @@ which is standard for axioms.
 
 ### Axiom-Derived Transformations
 
-Consider these foundational axioms:
+Consider these foundational axioms in $\hat{B}$ (domain of $B$) with explicit unidirectional tactics ($T$ is the set of tactics in $\hat{B}$):
 
 - **Subject Distribution**: $(S_1 \land S_2) : P ≡ (S_1 : P) \land (S_2 : P)$
-- **Predicate Distribution**: $S : (P_1 \land P_2) ≡ (S : P_1) \land (S : P_2)$
-
-Each axiom generates explicit, unidirectional tactics:
-
-- **Tactic**: $distribute_predicate_conjunction$
+  - **Tactic**: $B(distribute_predicate_conjunction$) = \forall x \in \Pi . distribute_predicates(x)$ where $\Pi$ is the set values that matches pattern
   - **Pattern**: Matches proposition forms where $pattern_dp(S : (P_1 \land P_2)) = \langle S, P_1, P_2 \rangle$
   - **Transformation**: $distribute_predicates(x) = \exists \langle S, P_1, P_2 \rangle = pattern_dp(x) . (S : P_1) \land (S : P_2)$
-- **Tactic**: $distribute_subject_conjunction$  
+- **Predicate Distribution**: $S : (P_1 \land P_2) ≡ (S : P_1) \land (S : P_2)$
+  - **Tactic**: $B(distribute_subject_conjunction) = \forall x \in Pi . distribute_subjects(x)$
   - **Pattern**: Matches proposition forms where $pattern_ds((S_1 \land S_2) : P) = \langle S_1, S_2, P \rangle$
   - **Transformation**: Produces $distribute_subjects(x) = \exists \langle S_1, S_2, P \rangle = pattern_ds(x) . (S_1 : P) \land (S_2 : P)$
 
-CONTINUE UPDATES BELOW
-NOTE THE UPDATED PATTERNS AND TRANSFORMATIONS ABOVE
+- **Boolean And True**: $true \land true = true$
+  - **Tactic**: $B(and_true) = lookup$
+  - **Pattern**: $pattern_and_true(true \land true) = \0$
+  - **Transformation**: Produces $lookup((true \land true) = true$
+
+- **Apply Tactic Left**: $left_{T}(f)(g)(x,y) = g(f(x), y)$
+  - **Tactic**: $B(\forall t \in T . left_{T}(t)) = \forall x \in A^2 . left_{t}(B(t))(x)$ where $A^2$ is the set of all binary functions (arity 2) in $\hat{B}$
+  - **Pattern**: $pattern_left_tatic(left_{T}(t)) = \langle t \rangle$
+  - **Transformation**: $B(left_{T}(t)) = \exists (\langle t \rangle = pattern_left_tatic(t)), (f = B(t)) . \forall g x y. left_{t}(f)(g(x,y)) = g(f(x),y)$
+
+- **Apply Right**: $right(f)(g)(x,y) = g(x, f(y))
+- **Lookup**: $lookup(x) = B(x)
+
+Each axiom generates explicit, unidirectional tactics:
+
+
 
 ### Tactical Sequence Example
 
@@ -143,34 +152,38 @@ Transforming our cryptographic proposition requires a specific sequence of tacti
 **Step 1**: Apply $distribute_predicate_conjunction$ to root
 
 - $Input_1 = (E \land K) : (L \land V)$
-- $Transform_1 = B(distribute_predicate_conjunction) = distribute_predicates$
-- $Output_1 = Transform_1(Input) = ((E \land K) : L) \land ((E \land K) : V)$
+- $Tactic_1 = distribute_predicate_conjunction$
+- $Transform_1(x) = B(distribute_predicate_conjunction)(x) = distribute_predicates(x)$
+- $Output_1 = Transform_1(Input_1) = ((E \land K) : L) \land ((E \land K) : V)$
 
 **Step 2**: Apply $distribute_subject_conjunction$ to left operand
 
-- $Input_2 = left(Output_1) = (E \land K) : L$
-- $Transform_2 = B(distribute_subject_conjunction) = distribute_subjects$
-- $Lens_2 = B(left) = left_operand_lens$
-- $Output_2 = Transform_2(Input_2) = $(E : L) \land (K : L)$
+- $Tactic_2 = left_{T}(distribute_subject_conjunction)$
+- $Transform_2(x) = B(Tactic_2)(x) = left_{t}(distribute_subjects)(x)$
+- $Output_2 = Transform_2(Output_1) = ((E : L) \land (K : L)) \land ((E \land K) : V)$
 
 **Step 3**: Apply $distribute_subject_conjunction$ to right operand
 
-- $Input_3 = right(Output_1) = (E \land K) : V$
-- $Transform_3 = B(distribute_subject_conjunction) = distribute_subjects$
-- $Lens_3 = B(right) = right_operand_lens
-- $Output_3 = Transform_3(Input_3) = (E : V) \land (K : V)$
-
-**Final Canonical Form**:
-
-1. $x_0 = Output_1 = Transform_1(Input_1) = ((E \land K) : L) \land ((E \land K) : V)$
-1. $x_1 = modify(Lens_2, Transform_2, x_0) = modify(left_operand_lens, distribute_subjects, x_0)$
-1. $x_2 = modify(Lens_3, Transform_3, x_1) = modify(right_operand_lens, distribute_subjects, x_1)$
-1. $x_2 \equiv Output_2 \land Output_3 = (E : L) \land (K : L) \land (E : V) \land (K : V)$
+- $Tactic_3 = right_{T}(distribute_subject_conjunction)$
+- $Transform_3(x) = B(Tactic_3)(x) = right_{t}(distribute_subjects)(x)$
+- $Output_3 = Transform_3(Output_2) = ((E : L) \land (K : L)) \land ((E : V) \land (K : V))$
 
 ### Boolean Substitution and Evaluation
 
-Once I reach canonical form, verification proceeds through **Boolean substitution**:
+Once I reach canonical form, verification proceeds through **Boolean substitution**
+with the tatics:
 
+1. $left_{T}(left_{T}(lookup))$
+1. $left_{T}(right_{T}(lookup))$
+1. $right_{T}(left_{T}(lookup))$
+1. $right_{T}(right_{T}(lookup))$
+
+The above $lookup$s are resolving the SPPs $E : L$, $K : L$, $E : V$, and $K : v$.
+
+Then reduce the Boolean expression with the tactics:
+1. $left_{T}(lookup)
+1. $right_{T}(lookup)
+1. $lookup$
 **Operation**: Replace each SPP with its truth value from the knowledge base map $B$
 
 - $B(spp) \rightarrow true$ (a Theorem)

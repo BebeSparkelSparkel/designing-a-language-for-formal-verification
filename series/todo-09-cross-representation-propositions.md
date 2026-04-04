@@ -1,6 +1,4 @@
-# Draft
-
-# Designing a Language for Formal Verification: Cross-Representation Propositions
+# TODO: Designing a Language for Formal Verification: Cross-Representation Propositions
 
 **Core concept**: Propositions that relate subjects across different representation levels.
 

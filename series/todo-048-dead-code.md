@@ -1,5 +1,4 @@
-## Title
-**"Designing a Language for Formal Verification: Dead Code Elimination"**
+# TODO: Designing a Language for Formal Verification: Dead Code Elimination
 
 ## Introduction
 

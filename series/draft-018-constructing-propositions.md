@@ -1,6 +1,4 @@
-# Draft
-
-# Designing a Language for Formal Verification: Constructing Propositions
+# DRAFT: Designing a Language for Formal Verification: Constructing Propositions
 
 Propositions are just predicate functions applied to subjects.
 

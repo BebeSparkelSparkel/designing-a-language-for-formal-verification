@@ -1,6 +1,4 @@
-# Draft
-
-# Designing a Language for Formal Verification: Constructing Subjects
+# DRAFT: Designing a Language for Formal Verification: Constructing Subjects
 
 introduction
 

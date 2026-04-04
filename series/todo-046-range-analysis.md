@@ -1,5 +1,4 @@
-## Title
-**"Designing a Language for Formal Verification: Range Analysis"**
+# TODO: Designing a Language for Formal Verification: Range Analysis
 
 ## Introduction
 

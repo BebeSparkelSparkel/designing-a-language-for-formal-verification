@@ -1,5 +1,4 @@
-## Title
-**"Designing a Language for Formal Verification: Reference Resolution"**
+# TODO: Designing a Language for Formal Verification: Reference Resolution
 
 ## Introduction
 

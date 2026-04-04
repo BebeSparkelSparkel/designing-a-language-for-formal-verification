@@ -1,6 +1,4 @@
-# Draft
-
-# Designing a Language for Formal Verification: Polymorphism without Explicit Types
+# TODO: Designing a Language for Formal Verification: Polymorphism without Explicit Types
 
 Working on it. Coming Soon!
 
