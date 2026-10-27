@@ -1,5 +1,12 @@
 # Makefile for rendering GitHub-flavored Markdown files to HTML
 
+SHELL := /usr/bin/env bash
+.SHELLFLAGS := -o pipefail -ec
+.DELETE_ON_ERROR:
+
+SERIES_TITLE ?= Designing a Language for Formal Verification
+ARTICLE_URL_PREFIX ?= /
+
 # Directories
 SERIES_DIR := series
 ADJUNCTS_DIR := adjuncts
@@ -49,14 +56,15 @@ clean:
 
 # Index: generate YAML metadata from markdown sources
 $(INDEX_YAML): $(SERIES_MD) $(ADJUNCTS_MD) | $(TMP_DIR)
-	@echo "Generating $@"
+	@echo 'Generating $@'
 	@{ \
 	echo '---'; \
-	echo 'title: Designing a Language for Formal Verification'; \
+	echo 'title: $(SERIES_TITLE)'; \
+	echo 'intro_href: "$(ARTICLE_URL_PREFIX)series/00-introduction.html"'; \
 	echo 'series:'; \
 	for f in $(sort $(SERIES_MD)); do \
 		name=$$(basename "$$f" .md); \
-		title=$$(grep -m1 '^# ' "$$f" | $(SED) 's/^# //'); \
+		title=$$(grep -m1 '^# ' "$$f" | $(SED) -e 's/^# //' -e 's/$(SERIES_TITLE): //'); \
 		[ -z "$$title" ] && title="$$name"; \
 		case "$$name" in \
 			draft-*) status="draft" ;; \
@@ -64,7 +72,7 @@ $(INDEX_YAML): $(SERIES_MD) $(ADJUNCTS_MD) | $(TMP_DIR)
 			*)       status="complete" ;; \
 		esac; \
 		echo "- title: \"$$title\""; \
-		echo "  href: \"series/$$name.html\""; \
+		echo "  href: \"$(ARTICLE_URL_PREFIX)series/$$name.html\""; \
 		echo "  status: \"$$status\""; \
 	done; \
 	echo 'adjuncts:'; \
@@ -73,7 +81,7 @@ $(INDEX_YAML): $(SERIES_MD) $(ADJUNCTS_MD) | $(TMP_DIR)
 		title=$$(grep -m1 '^# ' "$$f" | $(SED) 's/^# //'); \
 		[ -z "$$title" ] && title="$$name"; \
 		echo "- title: \"$$title\""; \
-		echo "  href: \"adjuncts/$$name.html\""; \
+		echo "  href: \"$(ARTICLE_URL_PREFIX)adjuncts/$$name.html\""; \
 	done; \
 	echo '---'; \
 	} > $@
@@ -83,35 +91,21 @@ $(INDEX_HTML): $(INDEX_TEMPLATE) $(INDEX_YAML) $(SERIES_HTML) $(ADJUNCTS_HTML) |
 	@echo "Generating $@"
 	@$(PANDOC) --standalone --template $(INDEX_TEMPLATE) -f markdown -t html $(INDEX_YAML) > $@
 
+# The markdown sources link to sibling articles with their GitHub URLs so the links work when the sources are viewed on GitHub. When building the site, those links are rewritten to the built HTML under ARTICLE_URL_PREFIX. Lines containing "Source on GitHub" keep their GitHub URL.
+GITHUB_BLOB := https://github.com/BebeSparkelSparkel/designing-a-language-for-formal-verification/blob/master
+
 # General rule for converting Markdown to HTML
 $(DEST_DIR)/%.html: %.md $(ARTICLE_TEMPLATE) | $(DEST_DIRS)
 	@echo "Converting $< to $@"
 	@ cat $< | \
 		$(SED) 's/\\\(\\[{}]\)/\1/g' | \
+		$(SED) -E '/Source on GitHub/!s,$(GITHUB_BLOB)/(series|adjuncts)/([^) ]*)\.md,$(ARTICLE_URL_PREFIX)\1/\2.html,g' | \
 		$(SED) -f mark-code-block-newlines.sed | \
 		$(PANDOC) $(PANDOC_OPTS) $(ARTICLE_PANDOC_OPTS) | \
 		$(SED) 's/A/908345a0978235/g' | \
 		$(SED) 's/lf492317/A/g' | \
 		$(TR) '\nA' ' \n' | \
 		$(SED) 's/908345a0978235/A/g' > $@
-
-# Rule to convert a single file to clipboard (for manual use)
-.PHONY: to-clipboard
-to-clipboard:
-	@if [ -z "$(FILE)" ]; then \
-		echo "Usage: make to-clipboard FILE=path/to/file.md"; \
-	else \
-		cat $(FILE) | \
-			$(SED) 's/\\\(\\[{}]\)/\1/g' | \
-			$(SED) -f mark-code-block-newlines.sed | \
-			$(PANDOC) $(PANDOC_OPTS) | \
-			$(SED) 's/A/908345a0978235/g' | \
-			$(SED) 's/lf492317/A/g' | \
-			$(TR) '\nA' ' \n' | \
-			$(SED) 's/908345a0978235/A/g' | \
-			xclip -selection clipboard && \
-		echo "Content from $(FILE) has been copied to clipboard for X"; \
-	fi
 
 # Generate a list of all available documents
 .PHONY: list
@@ -120,32 +114,6 @@ list:
 	@for file in $(SERIES_MD); do echo "  $$file"; done
 	@echo "Available Adjunct Documents:"
 	@for file in $(ADJUNCTS_MD); do echo "  $$file"; done
-
-# Convert a specific series file
-.PHONY: series
-series:
-	@if [ -z "$(NUM)" ]; then \
-		echo "Usage: make series NUM=XX"; \
-	else \
-		FILE=$$(find $(SERIES_DIR) -name "$(NUM)*.md" | head -1); \
-		if [ -z "$$FILE" ];
-		then echo "No series file starting with $(NUM) found"; \
-		else $(MAKE) to-clipboard FILE=$$FILE; \
-		fi; \
-	fi
-
-# Convert a specific adjunct file by partial name
-.PHONY: adjunct
-adjunct:
-	@if [ -z "$(NAME)" ]; then \
-		echo "Usage: make adjunct NAME=partial-name"; \
-	else \
-		FILE=$$(find $(ADJUNCTS_DIR) -name "*$(NAME)*.md" | head -1); \
-		if [ -z "$$FILE" ];
-		then echo "No adjunct file containing '$(NAME)' found"; \
-		else $(MAKE) to-clipboard FILE=$$FILE; \
-		fi; \
-	fi
 
 ifndef NO_GZIP
 %.gz: %
@@ -159,7 +127,4 @@ help:
 	@echo "  all            - Convert all markdown files to HTML in the build directory"
 	@echo "  clean          - Remove build directory"
 	@echo "  list           - List all available markdown files"
-	@echo "  to-clipboard   - Copy a specific file's HTML to clipboard (usage: make to-clipboard FILE=path/to/file.md)"
-	@echo "  series         - Copy a specific series file to clipboard by number (usage: make series NUM=01)"
-	@echo "  adjunct        - Copy a specific adjunct file to clipboard by partial name (usage: make adjunct NAME=modules)"
 	@echo "  help           - Show this help message"
