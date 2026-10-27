@@ -178,7 +178,7 @@ across the entire program.
 $index(a, i)$ is the function that gets element $e_i$ at index $i$ from array $a$.
 
 What is interesting about the $index$ function is that it has a dependent domain where the array $a$ defines the valid indices, but I guess this does not invalidate the $parameters(f, l) from the previous function invocation example since it is possible to express this as
-$parameters(index) = \\{ \langle a, i \rangle \mid \forall a, i : 0 \lteq i \lteq |a| \\}$
+$parameters(index) = \\{ \langle a, i \rangle \mid \forall a, i : 0 \leq i \leq |a| \\}$
 
 <!--
 Arrays can be statically or dynamically defined but I am only considering the dynamic case due to its increased complexity and that the methods are also valid for the static case.

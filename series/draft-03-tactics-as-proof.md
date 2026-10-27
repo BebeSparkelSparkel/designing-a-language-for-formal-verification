@@ -119,27 +119,27 @@ which is standard for axioms.
 
 Consider these foundational axioms in $\hat{B}$ (domain of $B$) with explicit unidirectional tactics ($T$ is the set of tactics in $\hat{B}$):
 
-- **Subject Distribution**: $(S_1 \land S_2) : P ≡ (S_1 : P) \land (S_2 : P)$
-  - **Tactic**: $B(distribute_predicate_conjunction$) = \forall x \in \Pi . distribute_predicates(x)$ where $\Pi$ is the set values that matches pattern
+- **Predicate Distribution**: $S : (P_1 \land P_2) ≡ (S : P_1) \land (S : P_2)$
+  - **Tactic**: $B(distribute_predicate_conjunction) = \forall x \in \Pi . distribute_predicates(x)$ where $\Pi$ is the set values that matches pattern
   - **Pattern**: Matches proposition forms where $pattern_dp(S : (P_1 \land P_2)) = \langle S, P_1, P_2 \rangle$
   - **Transformation**: $distribute_predicates(x) = \exists \langle S, P_1, P_2 \rangle = pattern_dp(x) . (S : P_1) \land (S : P_2)$
-- **Predicate Distribution**: $S : (P_1 \land P_2) ≡ (S : P_1) \land (S : P_2)$
-  - **Tactic**: $B(distribute_subject_conjunction) = \forall x \in Pi . distribute_subjects(x)$
+- **Subject Distribution**: $(S_1 \land S_2) : P ≡ (S_1 : P) \land (S_2 : P)$
+  - **Tactic**: $B(distribute_subject_conjunction) = \forall x \in \Pi . distribute_subjects(x)$
   - **Pattern**: Matches proposition forms where $pattern_ds((S_1 \land S_2) : P) = \langle S_1, S_2, P \rangle$
   - **Transformation**: Produces $distribute_subjects(x) = \exists \langle S_1, S_2, P \rangle = pattern_ds(x) . (S_1 : P) \land (S_2 : P)$
 
 - **Boolean And True**: $true \land true = true$
   - **Tactic**: $B(and_true) = lookup$
-  - **Pattern**: $pattern_and_true(true \land true) = \0$
-  - **Transformation**: Produces $lookup((true \land true) = true$
+  - **Pattern**: $pattern_and_true(true \land true) = \langle \rangle$
+  - **Transformation**: Produces $lookup(true \land true) = true$
 
 - **Apply Tactic Left**: $left_{T}(f)(g)(x,y) = g(f(x), y)$
   - **Tactic**: $B(\forall t \in T . left_{T}(t)) = \forall x \in A^2 . left_{t}(B(t))(x)$ where $A^2$ is the set of all binary functions (arity 2) in $\hat{B}$
   - **Pattern**: $pattern_left_tatic(left_{T}(t)) = \langle t \rangle$
   - **Transformation**: $B(left_{T}(t)) = \exists (\langle t \rangle = pattern_left_tatic(t)), (f = B(t)) . \forall g x y. left_{t}(f)(g(x,y)) = g(f(x),y)$
 
-- **Apply Right**: $right(f)(g)(x,y) = g(x, f(y))
-- **Lookup**: $lookup(x) = B(x)
+- **Apply Right**: $right(f)(g)(x,y) = g(x, f(y))$
+- **Lookup**: $lookup(x) = B(x)$
 
 Each axiom generates explicit, unidirectional tactics:
 
@@ -178,11 +178,11 @@ with the tatics:
 1. $right_{T}(left_{T}(lookup))$
 1. $right_{T}(right_{T}(lookup))$
 
-The above $lookup$s are resolving the SPPs $E : L$, $K : L$, $E : V$, and $K : v$.
+The above $lookup$s are resolving the SPPs $E : L$, $K : L$, $E : V$, and $K : V$.
 
 Then reduce the Boolean expression with the tactics:
-1. $left_{T}(lookup)
-1. $right_{T}(lookup)
+1. $left_{T}(lookup)$
+1. $right_{T}(lookup)$
 1. $lookup$
 **Operation**: Replace each SPP with its truth value from the knowledge base map $B$
 
