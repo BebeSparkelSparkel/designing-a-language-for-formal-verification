@@ -1,10 +1,12 @@
-# The Subtle Difference Between Quantifier and Predicate Restriction
+---
+title: The Subtle Difference Between Quantifier and Predicate Restriction
+---
 
 In logic, we often need to make propositions (P) about a domain but then would like to restrict the domain to specific subsets (S) while reusing the proposition.
 
 Quantifier and Predicate Restriction are the two common approaches to domain restriction, explained below.
 
-## IRL Example
+# IRL Example
 Imagine you're implementing type checking in a programming language compiler.
 You need to verify that "all function calls have matching parameter types" - a seemingly straightforward rule.
 But how you express this constraint in logic can have profound implications for your compiler's correctness.
@@ -12,7 +14,7 @@ Should you write "for all function calls, the parameter types match" or "for all
 While these might appear equivalent, choosing the wrong formulation could lead to subtle bugs that slip through your type checking phase.
 The wrong formulation could allow malformed programs to compile or reject valid ones.
 
-## Quantifier Restriction
+# Quantifier Restriction
 This approach modifies the quantifier itself, explicitly stating which elements we care about:
 
 Existential: $\exists x \in S : P(x)$
@@ -25,7 +27,7 @@ it becomes $\forall x \in S : P(x)$
 with S being the set {1,3,5}
 which means "for all x where x is one, three, or five, x is odd."
 
-## Predicate Restriction
+# Predicate Restriction
 Here, we use logical operators to combine our domain predicate with our main predicate:
 
 Existential: $\exists x : x \in S \wedge P(x)$
@@ -39,7 +41,7 @@ using predicate restricion with implication
 it becomes $\forall x : x \in S \rightarrow P(x)$
 which means "for all x, if x is one, three, or five then x is odd"
 
-## The Subtle Difference
+# The Subtle Difference
 
 At first glance, these might seem like mere syntactic variations. However, there's a profound difference in how they handle elements outside our intended domain S:
 
@@ -51,7 +53,7 @@ At first glance, these might seem like mere syntactic variations. However, there
 
 This distinction means these forms aren't truly equivalent. We cannot freely convert between them through algebraic manipulation, as they make fundamentally different claims about the domain.
 
-## Verification Capabilities and Domain Restrictions
+# Verification Capabilities and Domain Restrictions
 
 The way we handle domain restrictions in practice often depends on our verification tools.
 Some systems can enforce domain constraints before runtime through type systems or formal proofs, while others must rely on runtime checks.
@@ -102,13 +104,9 @@ The distinction between quantifier restriction ($\forall x \in S : P(x))$ and pr
 
 The seemingly simple choice between these formulations thus fundamentally shapes how we can reason about and verify our systems.
 
-## Anyways
+# License
 
-How do you handle domain restrictions in your coding projects?
-Let's discuss!
-Share your experiences or questions below!
-
-**License**: This article is licensed under
+This article is licensed under
 [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/)
 (CC BY-SA 4.0). You are free to share and adapt this material, provided you
 give appropriate credit, provide a link to the license, and indicate if changes

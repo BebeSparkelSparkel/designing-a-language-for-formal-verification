@@ -1,6 +1,8 @@
-# TODO: Designing a Language for Formal Verification: Dead Code Elimination
+---
+title: TODO Dead Code Elimination
+---
 
-## Introduction
+# Introduction
 
 In [Is it a Function?](link-to-04), we established how to verify function identity across representation levels. In [Reference Resolution](link-to-4.5), we examined the atomic elements within function definitions - ensuring all variables and function calls refer to defined entities. In [Range Analysis](link-to-4.7), we analyzed how subsets of inputs map to subsets of outputs through conditional logic and constraints. Now we turn to **dead code elimination** - identifying and verifying the removal of code that can never be executed.
 
@@ -12,9 +14,9 @@ This verification challenge introduces control flow analysis techniques while ma
 
 ---
 
-## Context Notes for Article 4.8
+# Context Notes for Article 4.8
 
-### Multi-Level Dead Code Analysis
+## Multi-Level Dead Code Analysis
 
 **Source Code Level:**
 - Obviously unreachable statements after returns, breaks, continues
@@ -34,7 +36,7 @@ This verification challenge introduces control flow analysis techniques while ma
 - Unreachable instruction sequences
 - Dead branches in compiled conditional logic
 
-### Progression from Previous Articles
+## Progression from Previous Articles
 
 **Builds on Article 4.5 (Reference Resolution):**
 - Uses identified function calls and variable references to trace execution paths
@@ -48,7 +50,7 @@ This verification challenge introduces control flow analysis techniques while ma
 - Introduces control flow reasoning necessary for termination analysis
 - Establishes reachability concepts needed for domain coverage proofs
 
-### Verification Targets
+## Verification Targets
 
 **Basic Unreachability:**
 - Code after unconditional returns
@@ -65,7 +67,7 @@ This verification challenge introduces control flow analysis techniques while ma
 - Unreachable paths introduced by constant folding
 - Dead stores and unused computations
 
-### Tactical Approaches
+## Tactical Approaches
 
 **Control Flow Graph Analysis:**
 - Build CFG and identify unreachable nodes

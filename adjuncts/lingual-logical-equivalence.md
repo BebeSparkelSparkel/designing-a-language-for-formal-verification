@@ -1,4 +1,6 @@
-# Lingually Understanding Logical Equivalence (IFF)
+---
+title: Lingually Understanding Logical Equivalence (IFF)
+---
 
 Your brain is a powerful language processor.
 When you encounter mathematical logic, you can leverage your natural language understanding instead of fighting against it.
@@ -50,7 +52,9 @@ Mathematical logic becomes clearer when it aligns with how you naturally process
 
 What are some other more natural language translations that you use for better understanding logical expressions?
 
-**License**: This article is licensed under
+# License
+
+This article is licensed under
 [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/)
 (CC BY-SA 4.0). You are free to share and adapt this material, provided you
 give appropriate credit, provide a link to the license, and indicate if changes

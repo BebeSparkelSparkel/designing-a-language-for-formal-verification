@@ -1,4 +1,6 @@
-# DRAFT: Designing a Language for Formal Verification: Constructing Predicates
+---
+title: DRAFT Constructing Predicates
+---
 
 introduction
 
@@ -6,15 +8,15 @@ definition of subject from 01
 
 note examples of predicates from 013
 
-## Thoughts
+# Thoughts
 
 Predicates, not subjects, are responsible for some level of subject manipulation.
 For example, specifying the maximum allowed memory utilization of a function requires that the subject, probably the function name, be resoved to form that the memory requirements can be calculated from.
 This basically means that predicates are funcions on subjects.
 
-## Notes for Article 016: Constructing Predicates
+# Notes for Article 016: Constructing Predicates
 
-### Predicate as Subject Manipulator
+## Predicate as Subject Manipulator
 
 **Core Insight**: Predicates are functions on subjects that handle subject resolution and transformation, not just evaluation
 
@@ -30,7 +32,7 @@ This basically means that predicates are funcions on subjects.
 - May depend entirely on language entity composition OR include resulting machine code analysis
 - **Design Decision**: Predicates specify their own representation level requirements
 
-### Smart Predicate Architecture
+## Smart Predicate Architecture
 
 **Embedded Tactics Structure**: `P = ⟨pre_tactics, core_predicate, post_tactics⟩`
 - **Pre-tactics**: Subject transformation and preparation (context resolution, aliasing expansion)
@@ -44,7 +46,7 @@ This basically means that predicates are funcions on subjects.
 - Parameter analysis: `parameters(f, l)` - parameter set for function `f` at location `l`
 - Error detection: `parameterErrors(Π, f) = {l | ∀l ∈ invocations(Π, f) : parameters(f, l) ⊄ domain(f)}`
 
-### Predicate Composition Complexity
+## Predicate Composition Complexity
 
 **Compound Predicate Challenges:**
 - How do `(P₁ ∧ P₂)` handle conflicting subject transformation requirements?
@@ -55,7 +57,7 @@ This basically means that predicates are funcions on subjects.
 
 **Subject Preparation Coordination**: When multiple predicates need different subject forms, how does the system resolve conflicts and ensure all predicates get appropriate subject representations?
 
-### Implementation Considerations
+## Implementation Considerations
 
 **Representation Level Handling**: Predicates specify their own representation level requirements and must handle cross-level consistency when analyzing subjects that exist across compilation stages
 

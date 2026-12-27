@@ -1,13 +1,15 @@
-# DRAFT: Designing a Language for Formal Verification: Constructing Propositions
+---
+title: DRAFT Constructing Propositions
+---
 
 Propositions are just predicate functions applied to subjects.
 
 Quantification is just wrapping a predicate $P(x)$ with another predicate
 $P'(X) = \forall x \in X : P(x)$ or $forall(P, X) = \forall x \in X : P(x)$
 
-## Notes for Article 018: Constructing Propositions
+# Notes for Article 018: Constructing Propositions
 
-### Simplified Proposition Construction
+## Simplified Proposition Construction
 
 **Core Insight**: Propositions are predicate functions applied to subjects: `P(S)`
 
@@ -20,7 +22,7 @@ $P'(X) = \forall x \in X : P(x)$ or $forall(P, X) = \forall x \in X : P(x)$
 - Proposition construction becomes: subject selection + predicate selection + tactical pipeline execution
 - **Simplification**: Users don't manage tactical complexity directly - predicates handle their own requirements
 
-### Proposition Evaluation Pipeline
+## Proposition Evaluation Pipeline
 
 **Structure → Tactics → Evaluation:**
 1. Proposition structure (with embedded predicate tactics)

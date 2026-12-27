@@ -1,4 +1,6 @@
-# DRAFT: Designing a Language for Formal Verification: Constructing Subjects
+---
+title: DRAFT Constructing Subjects
+---
 
 introduction
 
@@ -31,9 +33,9 @@ Subjects are first specified with  a language entity selector (may be context aw
 Beyond the target specification, other subject transforms will be required and should be definable.
 -->
 
-## Examples
+# Examples
 
-### Terminates
+## Terminates
 
 $terminates(f) = \forall x \in domain(f) : \bot \not = f(x)$ states that $f$ must terminate.
 
@@ -75,7 +77,7 @@ $f$, $X$ is the subject the rest is the predicate.
 
 If $f(x) = g(x) + h(x) = add(g(x), f(x))$, then $f$ is an alias and the proposition needs to be applied to each of the aliased functions with recurseive de-aliasing like $(\forall x \in X : \bot \not = g(x) \land \bot \not = h(x)) \land (\forall x, y = g(x), x = h(x) : \bot \not = add(y, z))$.
 
-### Terminates Example
+## Terminates Example
 
 **Proposition**: $\Pi = \forall x \in X : \bot \neq f(x)$
 
@@ -97,7 +99,7 @@ Expansion will have to be recursively evaluated until all aliasing has been remo
 It may be possible to cache results for aliases if the predicate has already been proven for its expanded form.
 -->
 
-### Function Invocation
+## Function Invocation
 
 As with type checking and refinement types, values passed to functions as parameters should be allowed to be constrained/limited to a defined set.
 I am not sure what the best approch to defining this constraining set. Perhaps by:
@@ -115,7 +117,7 @@ $X$ is the set of all possible values passed to $g$ in program $\Pi$ with in fun
 $E = { f \mid \forall f \in \Pi, x \in \bar{f}, : x \not \in G }$
 $E$ is the set of contexts where a value is given to $g$ that does not reside in its valid input set $G$.
 
-### Function Invocation
+## Function Invocation
 
 Values passed to functions should be proven to be contained in the domain (valid set of values for that parameter.
 
@@ -173,7 +175,7 @@ expand beyond simple function references to include **data flow relationships**
 across the entire program.
 -->
 
-### Valid Array Indexing
+## Valid Array Indexing
 
 $index(a, i)$ is the function that gets element $e_i$ at index $i$ from array $a$.
 
@@ -191,7 +193,7 @@ All of this means that the compiler and in some cases the runtime must associate
 This also seems very similar to pointer validity and memory initialization.
 -->
 
-## Subject Set
+# Subject Set
 
 To be able to operate on Subjects the set of a possible subjects must be known.
 
@@ -216,13 +218,13 @@ To be able to operate on Subjects the set of a possible subjects must be known.
 
 $S = S_L \cup S_C \cup S_V \cup S_PP$
 
-### Excluded
+## Excluded
 
 - $S_F$: Open General functions cannot be a subject since they are cannot be resolved or evaluated since the function parameters are undefined.
 
 $S_F \not \subset S$
 
-## Conclusion
+# Conclusion
 
 up next
 

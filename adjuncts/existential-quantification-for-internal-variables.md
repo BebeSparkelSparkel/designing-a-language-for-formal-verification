@@ -1,9 +1,11 @@
-# Using Existential Quantification for Internal Variables
+---
+title: Using Existential Quantification for Internal Variables
+---
 
 One of the most elegant features of mathematical logic is how it handles internal variables - those temporary objects we need while building larger mathematical structures.
 Understanding how to properly use existential quantification for these variables is useful when writing precise mathematical definitions.
 
-## The Problem of Internal Variables
+# The Problem of Internal Variables
 
 Consider a simple example: how do we formally define function composition?
 Intuitively, when we compose two functions $f$ and $g$, we need some intermediate set where the output of $f$ becomes the input of $g$.
@@ -23,7 +25,7 @@ Now, for composition, we need three sets:
 
 The intermediate set must serve as both the codomain of $f$ and the domain of $g$.
 
-## The Power of Existential Quantification
+# The Power of Existential Quantification
 
 Here's where existential quantification shines.
 Instead of trying to explicitly construct the intermediate set,
@@ -41,7 +43,7 @@ This definition elegantly captures several key ideas:
 - $C$ is bound within the scope of the composition
 - We don't need to specify exactly what $C$ is
 
-## Why This Works
+# Why This Works
 
 Existential quantification is perfect for internal variables because it:
 
@@ -76,7 +78,7 @@ matching how we'd actually implement these functions and avoiding unnecessary ty
 
 In both cases, allowing C to be a superset matches how we naturally work with functions, avoids artificial restrictions, and leads to cleaner implementations while preserving the essential meaning.
 
-## Conclusion
+# Conclusion
 
 Existential quantification solves the problem of internal variables by asserting their existence without constraining their exact form.
 This is simpler and more general than explicitly constructing them.
@@ -85,7 +87,9 @@ letting $\exists$ do the work often leads to cleaner definitions than trying to 
 
 Have you found other examples where existential quantification simplifies definitions? Share your insights!
 
-**License**: This article is licensed under
+# License
+
+This article is licensed under
 [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/)
 (CC BY-SA 4.0). You are free to share and adapt this material, provided you
 give appropriate credit, provide a link to the license, and indicate if changes

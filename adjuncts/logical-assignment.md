@@ -1,4 +1,6 @@
-# The Origins and Nature of Logical Assignment
+---
+title: The Origins and Nature of Logical Assignment
+---
 
 In formal logic and computer science,
 two notational conventions express relationships between logical expressions:
@@ -6,7 +8,7 @@ logical assignment ($:=$) and logical equivalence ($\leftrightarrow$).
 Understanding their relationship reveals how practical implementation needs
 shaped mathematical notation.
 
-## The Programming Era View
+# The Programming Era View
 
 The explanation that emerged in the mid-20th century distinguishes these
 operators based on their roles in computational systems:
@@ -24,7 +26,7 @@ This interpretation, which arose from programming language design,
 suggests that the first expression defines what $A$ means,
 while the second asserts that $X$ and $Y \wedge Z$ share the same truth value.
 
-## Challenging the Programming Era Distinction
+# Challenging the Programming Era Distinction
 
 However, this distinction warrants closer examination.
 Consider how these expressions operate in logical reasoning:
@@ -62,7 +64,7 @@ and equivalence were traditionally handled through $=$ and natural language
 constructs like "let" and "define",
 with no need for a distinct assignment operator [@cajori1928].
 
-## Mathematical and Logical Foundations
+# Mathematical and Logical Foundations
 
 Before computers, mathematics and logic used the equality symbol ($=$) along
 with natural language constructs to establish relationships between terms.
@@ -81,7 +83,7 @@ When mathematicians write "let $P = Q$",
 this definitional use of equality implies $P \leftrightarrow Q$ in the propositional context,
 demonstrating the deep connection between these notations.
 
-## The Emergence of Assignment Notation
+# The Emergence of Assignment Notation
 
 The logical assignment operator originated in early computing efforts with
 Rutishauser's Superplan (1949-1951),
@@ -96,7 +98,7 @@ comparisons using $=$ [@naur1960].
 This non-linear evolution reflects the early experimentation in notation as
 programming languages developed.
 
-## Implementation Influences
+# Implementation Influences
 
 The adoption of directional assignment notation was likely driven by practical
 compilation needs.
@@ -120,7 +122,7 @@ power and straightforward compilation paths.
 The simplicity of translating assignment operations to machine code made them
 an attractive choice for general-purpose programming languages.
 
-## Modern Understanding
+# Modern Understanding
 
 Contemporary programming paradigms, including functional and logic programming,
 have demonstrated various ways to express these relationships [@hudak2007; @clocksin1981].
@@ -133,7 +135,7 @@ and equivalence as notational variants expressing the same underlying logical re
 This understanding reveals that the historical distinction between assignment
 and equivalence was primarily about implementation clarity rather than logical semantics.
 
-## Implications for Language Design
+# Implications for Language Design
 
 Modern programming language design continues to benefit from this historical insight.
 While some languages maintain explicit assignment notation for clarity and compilation simplicity,
@@ -156,7 +158,7 @@ The evolution from early assignment operators to modern binding mechanisms
 demonstrates how notation can adapt to changing paradigms while maintaining
 clear paths to implementation.
 
-## Conclusion
+# Conclusion
 
 The development of logical assignment notation represents a pragmatic
 adaptation of mathematical and logical relationships to the needs of computer implementation.
@@ -172,7 +174,9 @@ Future developments in programming languages can build on this knowledge,
 choosing notation that best serves their specific needs while remaining
 grounded in the underlying logical equivalence of these relationships.
 
-**License**: This article is licensed under
+# License
+
+This article is licensed under
 [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/)
 (CC BY-SA 4.0). You are free to share and adapt this material, provided you
 give appropriate credit, provide a link to the license, and indicate if changes

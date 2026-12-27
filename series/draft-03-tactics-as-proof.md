@@ -1,4 +1,6 @@
-# DRAFT: Designing a Language for Formal Verification: Tactics as Proof
+---
+title: DRAFT Tactics as Proof
+---
 
 In [Core Elements](https://github.com/BebeSparkelSparkel/designing-a-language-for-formal-verification/blob/master/series/01-core-elements.md)
 and [Propositions from Subjects and Predicates](https://github.com/BebeSparkelSparkel/designing-a-language-for-formal-verification/blob/master/series/02-propositions-from-subjects-and-predicates.md),
@@ -14,7 +16,7 @@ By establishing clear, predictable tactical primitives, I create a solid base fo
 The central insight is that **proof construction becomes a systematic process of transforming propositions until they match patterns of known truth**.
 Rather than constructing proofs from scratch, I leverage tactical operations to reshape complex claims into forms that can be verified against our knowledge base of established theorems and refutations.
 
-## The Tactical Goal
+# The Tactical Goal
 
 Tactics serve a specific purpose in our verification system:
 transform propositions through equivalence-preserving operations to match patterns of known truth.
@@ -38,7 +40,7 @@ The key principle is **equivalence preservation**:
 every tactical operation must maintain the logical meaning of the original proposition.
 If the transformed proposition is true, the original must also be true, and vice versa.
 
-## Knowledge Base as Unified Reference
+# Knowledge Base as Unified Reference
 
 The knowledge base serves as a unified repository that stores both patterns of established truth and the rules that define valid transformations.
 Rather than maintaining separate systems for theorems and transformation rules, I use a single generalized mapping structure.
@@ -68,7 +70,7 @@ When verification encounters an SPP pattern that matches a truth value in the kn
 This separation ensures that verification logic (Tactics) remains independent from domain knowledge (Theorems, Refutations, and Axioms).
 The same tactical framework can verify cryptographic systems, distributed networks, or any other domain by simply changing the knowledge base content.
 
-## Proof by Algebraic Equivalence
+# Proof by Algebraic Equivalence
 
 **Algebraic Equivalence** allows tactics to preserve semantic meaning while transforming proposition structure.
 Two propositions are algebraically equivalent when the knowledge base $B$ contains an Axiom or Theorem
@@ -84,7 +86,7 @@ Our cryptographic example demonstrates this principle:
 Both forms make identical claims about the same entities and are semantically equivalent.
 The second form, however, consists of atomic SPPs that can be matched against individual theorems in our knowledge base.
 
-### Success: Boolean Evaluation Yields True
+## Success: Boolean Evaluation Yields True
 
 Proof succeeds when tactical transformation produces a canonical form that, after Boolean substitution and evaluation, yields $true$. 
 
@@ -94,7 +96,7 @@ then Boolean substitution gives us
 $true \land true \land true \land true$,
 which evaluates to $true$.
 
-### Failure: Boolean Evaluation Yields False  
+## Failure: Boolean Evaluation Yields False  
 
 Proof fails when Boolean evaluation yields $false$.
 This can happen when any SPP maps to false (due to conjunction properties).
@@ -108,14 +110,14 @@ The same tactical transformation sequence, proof, can lead to either a Theorem o
 This symmetry demonstrates that tactics are agnostic to proof outcome;
 meaning they simply seek forms that can be definitively resolved through knowledge base lookup.
 
-## Tactical Operations
+# Tactical Operations
 
 Tactical operations implement the equivalence transformations that reshape propositions into canonical forms.
 Each operation is derived from axioms that should guarantee equivalence preservation.
 Knowledge base axiom correctness is your responsibility since the system has no means to verify axiom correctness,
 which is standard for axioms.
 
-### Axiom-Derived Transformations
+## Axiom-Derived Transformations
 
 Consider these foundational axioms in $\hat{B}$ (domain of $B$) with explicit unidirectional tactics ($T$ is the set of tactics in $\hat{B}$):
 
@@ -145,7 +147,7 @@ Each axiom generates explicit, unidirectional tactics:
 
 
 
-### Tactical Sequence Example
+## Tactical Sequence Example
 
 Transforming our cryptographic proposition requires a specific sequence of tactical applications:
 
@@ -168,7 +170,7 @@ Transforming our cryptographic proposition requires a specific sequence of tacti
 - $Transform_3(x) = B(Tactic_3)(x) = right_{t}(distribute_subjects)(x)$
 - $Output_3 = Transform_3(Output_2) = ((E : L) \land (K : L)) \land ((E : V) \land (K : V))$
 
-### Boolean Substitution and Evaluation
+## Boolean Substitution and Evaluation
 
 Once I reach canonical form, verification proceeds through **Boolean substitution**
 with the tatics:
@@ -207,7 +209,7 @@ Boolean evaluation result: $true$
 
 The final Boolean evaluation applies propositional logic rules (themselves derived from axioms) to determine the overall proof status.
 
-## Systematic Approach to Verification
+# Systematic Approach to Verification
 
 This tactical framework provides a **systematic approach to reaching recognizable patterns** in our knowledge base.
 
@@ -224,7 +226,7 @@ The process is:
 7. **Boolean substitution** replaces SPPs with truth values  
 8. **Propositional evaluation** determines final proof status
 
-## Design Implications
+# Design Implications
 
 This tactical proof system demonstrates several key principles for verification language design:
 
@@ -252,7 +254,7 @@ While the atomization principle prevents most cycles, practical implementations 
 Since each tactic application should move propositions closer to atomic form, any sequence that returns to a previously seen proposition state indicates either a logical error in the transformation rules or an implementation bug.
 Cycle detection can be implemented by tracking proposition states during tactical sequences and terminating when repetition occurs.
 
-## Conclusion
+# Conclusion
 
 Tactics as proof construction provides a principled approach to formal verification that bridges human-readable propositions and machine-checkable atomic claims.
 By systematically transforming propositions through equivalence-preserving operations, I can verify complex system properties while maintaining clear traceability from original claims to final proof results.
@@ -264,7 +266,9 @@ In our next article, I'll explore how this tactical framework applies to concret
 
 What verification challenges would you like to see addressed through this tactical approach? Share your thoughts and questions in the comments below!
 
-**License**: This article is licensed under
+# License
+
+This article is licensed under
 [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/)
 (CC BY-SA 4.0). You are free to share and adapt this material, provided you
 give appropriate credit, provide a link to the license, and indicate if changes

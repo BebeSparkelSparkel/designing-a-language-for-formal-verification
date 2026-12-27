@@ -1,4 +1,6 @@
-# Designing a Language for Formal Verification: Propositions from Subjects and Predicates
+---
+title: Propositions from Subjects and Predicates
+---
 
 In [Core Elements](https://github.com/BebeSparkelSparkel/designing-a-language-for-formal-verification/blob/master/series/01-core-elements.md),
 I introduced Subjects, Predicates, Propositions, and Tactics as the foundation.
@@ -9,7 +11,7 @@ Subject-Predicate Pairs readying them for proofs.
 This builds a bridge between complex proposition constructors and
 machine-checkable rigor, all while staying flexible for your own designs.
 
-## IRL
+# IRL
 
 Consider a real-world case: Bitcoin's blockchain relies on two key components:
 
@@ -21,7 +23,7 @@ and stay secure (resist tampering) to keep the network reliable.
 I will utilize this scenario to exemplify how a verification language can
 handle such demands.
 
-## Recap: Subjects, Predicates, and Subject-Predicate Pairs
+# Recap: Subjects, Predicates, and Subject-Predicate Pairs
 
 Propositions start with basic pieces.
 Subjects are program entities,
@@ -38,7 +40,7 @@ This says "the Transaction Validator terminates,"
 a single, clear unit ready for verification.
 SPPs are our goal because they're unambiguous and provable on their own.
 
-## Proposition Syntax
+# Proposition Syntax
 
 To express Propositions precisely, I introduce a simple syntax.
 Subjects (like $V$ or $C$) go on the left,
@@ -50,7 +52,7 @@ Parentheses group Subjects and/or Predicates to show intent.
 This keeps complex relationships clear and flexible,
 setting the stage for construction and transformation.
 
-## Constructing Propositions from Many-to-Many Relations
+# Constructing Propositions from Many-to-Many Relations
 
 Bitcoin developers might want to claim
 "the Transaction Validator and Consensus Module terminate and are secure."
@@ -73,7 +75,7 @@ flexible, expressive, and tied to real needs like Bitcoin's reliability.
 Logical operators like $\lor$ or $\neg$ could extend this further,
 but our scenario sticks with $\land$ for now.
 
-## The Challenge of Ambiguity
+# The Challenge of Ambiguity
 
 Complex propositions can blur intent.
 In $(V \land C) : (terminates \land is_secure)$,
@@ -91,7 +93,7 @@ Grouping with parentheses hints at the difference,
 but ambiguity lingers in loose descriptions.
 A good language needs structure to lock in one meaning.
 
-## Tactics: Transforming Propositions into SPPs
+# Tactics: Transforming Propositions into SPPs
 
 Tactics are the solution for specifying the steps to transform compound
 propositions into SPPs while preserving their meaning.
@@ -110,7 +112,7 @@ For a simpler case:
 Tactics adapt to structure, splitting where $\land$ appears.
 This keeps the process general, you decide how to implement it.
 
-## Formalizing Tactics
+# Formalizing Tactics
 
 I have shown you how:
 
@@ -134,7 +136,7 @@ parentheses) and preserving meaning.
 **Tactics Algorithm**: Define an iterative or recursive step-by-step process
 utilizing your algebra to reduce complex Proposition to SPPs.
 
-## Connecting to Formal Verification
+# Connecting to Formal Verification
 
 Bitcoin's network thrives if $V$ and $C$ terminate and stay secure.
 Verification uses Tactics to break
@@ -144,7 +146,7 @@ However, the details of proofs are beyond the scope of this article and will
 addressed later in
 [Designing a Language for Formal Verification: Tactically Utilizing Theorems in Proofs](https://github.com/BebeSparkelSparkel/designing-a-language-for-formal-verification/blob/master/series/3-tactics-as-proof.md).
 
-## Design Implications and User Experience
+# Design Implications and User Experience
 
 This approach balances two worlds.
 Developers write
@@ -156,7 +158,7 @@ Grouping (like parentheses) or operators (like $\land$) clarify intent,
 while the system simplifies.
 Its expressive yet provable, a hybrid design open to your tweaks.
 
-## Conclusion
+# Conclusion
 
 Bitcoin's Transaction Validator and Consensus Module show how Propositions
 capture complex program behaviors of many Subjects and many Predicates woven
@@ -187,7 +189,9 @@ to go next.
 
 [Source on GitHub](https://github.com/BebeSparkelSparkel/designing-a-language-for-formal-verification/blob/master/series/2-propositions-from-subjects-and-predicates.md)
 
-**License**: This article is licensed under
+# License
+
+This article is licensed under
 [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/)
 (CC BY-SA 4.0). You are free to share and adapt this material, provided you
 give appropriate credit, provide a link to the license, and indicate if changes

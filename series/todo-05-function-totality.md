@@ -1,4 +1,6 @@
-# TODO: Designing a Language for Formal Verification: Function Totality
+---
+title: TODO Function Totality
+---
 
 Proving function totality.
 

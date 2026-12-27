@@ -1,4 +1,6 @@
-# Designing a Language for Formal Verification: Is it a Function?
+---
+title: Is it a Function?
+---
 
 This article sets the stage for performing program verification by answering the question
 "How do we prove that a given identifier or code structure actually represents a function?"
@@ -15,7 +17,7 @@ This approach builds on the theoretical foundation established in
 [Propositions from Subjects and Predicates](https://github.com/BebeSparkelSparkel/designing-a-language-for-formal-verification/blob/master/series/02-propositions-from-subjects-and-predicates.md),
 providing our first concrete application of the proposition-based verification framework.
 
-## Parse Tree
+# Parse Tree
 
 Parse trees provide a hierarchical representation of the source code structure,
 allowing us to verify that the parsed elements actually form a coherent function declaration.
@@ -27,7 +29,7 @@ properly organized and typed?
 We use JSON representations of Abstract Syntax Trees (ASTs) for language-agnostic analysis,
 with JSON Schema to define the structural requirements for function verification.
 
-### C Example
+## C Example
 
 The C function declaration creates a structured tree with distinct nodes for each component.
 Our verification focuses on ensuring the root node is tagged as a function declaration and contains a non-empty parameter list.
@@ -82,7 +84,7 @@ This minimal schema focuses on the core question of function identity rather tha
 If the JSON AST passes the JSON Schema verification,
 then the AST represents a function.
 
-## Source Text
+# Source Text
 
 At the source text level, we utilize tokenizers and grammars to verify that text represents a function definition.
 This approach is primarily demonstrational - in practice, function identification would typically be performed on parse trees rather than raw text.
@@ -102,7 +104,7 @@ We demonstrate this with two complementary approaches:
 - traditional lexer/parser combinations (Flex/Bison)
 - integrated parsing with verification (Parsec, a Haskell parser combinator library).
 
-### C Example
+## C Example
 
 C functions follow a clear syntactic pattern:
 a return type,
@@ -120,7 +122,7 @@ int factorial(int n) {
 }
 ```
 
-#### Flex/Bison
+### Flex/Bison
 
 The Flex/Bison approach separates lexical analysis from syntactic parsing.
 The lexer identifies tokens, while the parser recognizes the grammatical structure of function declarations.
@@ -146,7 +148,7 @@ parameter: TYPE IDENTIFIER;
 %%
 ```
 
-#### Parsec
+### Parsec
 
 Parsec integrates parsing with verification logic, allowing us to embed function recognition directly into the parsing process.
 This approach is particularly powerful for domain-specific languages where verification requirements are built into the language design.
@@ -179,7 +181,7 @@ parameter = do
   identifier
 ```
 
-## Intermediate Representation
+# Intermediate Representation
 
 At the intermediate representation level,
 we find that most IRs maintain enough high-level structure that the verification methods from source text and parse tree analysis remain applicable.
@@ -208,7 +210,7 @@ the essential function structure is preserved.
 Binary analysis tools can extract the same structural information that textual analysis provides,
 maintaining verification continuity across representation formats.
 
-## Machine Code
+# Machine Code
 
 At the machine code level, we encounter a fundamental shift that requires us to reconsider what we mean by "function verification."
 Machine code nor assembly supports explicit function declarations.
@@ -229,7 +231,7 @@ For comprehensive verification across representation levels, including machine c
 [Cross Representation Propositions](https://github.com/BebeSparkelSparkel/designing-a-language-for-formal-verification/blob/master/series/09-cross-representation-propositions.md),
 which addresses how to establish relationships between high-level function declarations and their low-level implementations.
 
-## Conclusion
+# Conclusion
 
 This exploration of function verification across representation levels reveals both the consistency and the limits of structural verification approaches.
 From source text through intermediate representations, we can apply similar verification strategies based on syntactic recognition and structural analysis.
@@ -242,7 +244,9 @@ which can accommodate both structural verification (at high levels) and behavior
 What verification challenges have you encountered when working across different representation levels?
 Share your experiences and questions in the comments below!
 
-**License**: This article is licensed under
+# License
+
+This article is licensed under
 [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/)
 (CC BY-SA 4.0). You are free to share and adapt this material, provided you
 give appropriate credit, provide a link to the license, and indicate if changes

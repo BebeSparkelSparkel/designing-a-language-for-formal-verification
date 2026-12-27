@@ -1,11 +1,13 @@
-# Designing a Language for Formal Verification: Core Elements
+---
+title: Core Elements
+---
 
 When designing a programming language with formal verification capabilities,
 the fundamental building blocks must first be established. Through careful
 analysis, the following essential components and their relationships emerge as
 the foundation for expressing and verifying program properties.
 
-### Primitive Elements
+# Primitive Elements
 
 The most fundamental components from which all other elements in the formal
 verification system are derived, serving as the basic building blocks for
@@ -26,7 +28,7 @@ If multiple, they are logically related when applied to the Subject
 from Definitions, Theorems, and Axioms, which, when composed, can prove or
 refute a Proposition.
 
-### Basic Compositions
+# Basic Compositions
 
 Structured combinations of Primitive Elements that enable the expression of
 verifiable claims and the logical transformations needed to prove them.
@@ -48,7 +50,7 @@ transformable into logically related SPPs using Tactics.
 equivalent Theorems or Axioms,
 establishing its truth as a Theorem or falsehood as a Refutation.
 
-### Verification Structures
+# Verification Structures
 
 The products and states of formal verification processes, representing
 different stages of proof development and the established relationships between
@@ -74,7 +76,7 @@ otherwise, a separate Proof is required.
 **Conjecture**:  A Proposition assumed true by human assertion,
 serving as a placeholder for future Proof.
 
-## Design Implications
+# Design Implications
 
 Primitive Elements (Subject, Predicate, Tactic) and
 Basic Compositions (SPP, Proposition, Proof)
@@ -84,7 +86,7 @@ Their principled combination ensures the
 language can express and verify program properties with certainty
 (e.g., proving "Function F terminates" or "Module M is secure.")
 
-## Next Steps
+# Next Steps
 
 With these Core Elements established, subsequent articles will explore:
 
@@ -95,7 +97,9 @@ With these Core Elements established, subsequent articles will explore:
 
 How would you design Subjects, Predicates, and Tactics? Share your thoughts below!
 
-**License**: This article is licensed under
+# License
+
+This article is licensed under
 [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/)
 (CC BY-SA 4.0). You are free to share and adapt this material, provided you
 give appropriate credit, provide a link to the license, and indicate if changes

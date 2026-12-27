@@ -1,4 +1,6 @@
-# Why Do We Design Programming Languages Syntax-First?
+---
+title: Why Do We Design Programming Languages Syntax-First?
+---
 
 **TLDR**: Most programming languages are designed syntax-first, but this approach leads to semantic compromises and resistance to evolution. Following Lisp's example, we should start with a formal semantic model using structured data formats and let syntax emerge as views into that model. This semantic-first approach enables better reasoning about programs and more flexible language evolution.
 
@@ -49,7 +51,9 @@ The conventional wisdom of syntax-first design may be backward. Perhaps it's tim
 
 What do you think? Have you worked on language design projects that started with semantics rather than syntax? How did it affect the final result? Let's discuss different approaches to language design and what we might learn from them.
 
-**License**: This article is licensed under
+# License
+
+This article is licensed under
 [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/)
 (CC BY-SA 4.0). You are free to share and adapt this material, provided you
 give appropriate credit, provide a link to the license, and indicate if changes

@@ -1,6 +1,8 @@
-# TODO: Designing a Language for Formal Verification: Range Analysis
+---
+title: TODO Range Analysis
+---
 
-## Introduction
+# Introduction
 
 In [Is it a Function?](link-to-04), we established how to verify function identity across representation levels. In [Reference Resolution](link-to-4.5), we examined the atomic elements within function definitions - ensuring all variables and function calls refer to defined entities. Now we turn to a crucial bridge between structural verification and behavioral analysis: understanding how subsets of a function's input domain relate to subsets of its output range.
 
@@ -10,9 +12,9 @@ This analysis bridges our progression from identifying function components to pr
 
 By working through examples across different representation levels - from source code conditional logic to parse tree analysis to IR optimization effects - we'll show how range analysis maintains our multi-level verification approach while adding the relational reasoning necessary for behavioral verification.
 
-## Context Notes for Article 4.7
+# Context Notes for Article 4.7
 
-### Multi-Level Range Analysis
+## Multi-Level Range Analysis
 
 **Source Code Level:**
 - Analyzing conditional statements (if/else, switch) to determine output ranges for different input conditions
@@ -38,7 +40,7 @@ By working through examples across different representation levels - from source
 - Hardware-specific value representation limits
 - Runtime constraint verification where applicable
 
-### Range Analysis Techniques
+## Range Analysis Techniques
 
 **Interval Analysis:**
 - Tracking minimum and maximum possible values for numeric types
@@ -64,7 +66,7 @@ By working through examples across different representation levels - from source
 - Path sensitivity: different ranges for different execution paths
 - Context sensitivity: ranges dependent on calling context
 
-### Input Domain Subdivision
+## Input Domain Subdivision
 
 **Natural Domain Partitions:**
 - Positive/negative/zero partitions for numeric inputs
@@ -84,7 +86,7 @@ By working through examples across different representation levels - from source
 - Overflow/underflow boundary conditions
 - Type limit boundaries (max int, precision limits)
 
-### Output Range Characterization
+## Output Range Characterization
 
 **Value Set Analysis:**
 - Discrete sets of possible output values
@@ -104,7 +106,7 @@ By working through examples across different representation levels - from source
 - Physical constraints (e.g., valid coordinates)
 - Performance constraints (e.g., bounded execution time)
 
-### Verification Targets
+## Verification Targets
 
 **Range Completeness:**
 - Verify that all possible input values produce some output value
@@ -121,7 +123,7 @@ By working through examples across different representation levels - from source
 - Check that compilation doesn't introduce range violations
 - Ensure debug/release builds have consistent ranges
 
-### Integration with Previous Articles
+## Integration with Previous Articles
 
 **Building on Article 4.5 (Reference Resolution):**
 - Use resolved function calls to analyze ranges through call chains
@@ -138,7 +140,7 @@ By working through examples across different representation levels - from source
 - Use range analysis to prove certain conditions are always true/false
 - Establish reachability constraints based on input value ranges
 
-### Advanced Range Analysis
+## Advanced Range Analysis
 
 **Interprocedural Analysis:**
 - Range propagation through function call chains

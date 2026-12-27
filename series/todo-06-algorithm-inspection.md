@@ -1,4 +1,6 @@
-# TODO: Designing a Language for Formal Verification: Algorithm Inspection
+---
+title: TODO Algorithm Inspection
+---
 
 Tactics that utilize function/program definition to prove a proposition that requires proof from the algorithm.
 

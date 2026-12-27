@@ -1,4 +1,6 @@
-# TODO: Designing a Language for Formal Verification: Polymorphism without Explicit Types
+---
+title: TODO Polymorphism without Explicit Types
+---
 
 Working on it. Coming Soon!
 

@@ -38,7 +38,7 @@ TR ?= tr
 # pandoc build options
 PANDOC_OPTS += --ascii -f gfm -t html
 ifdef ARTICLE_TEMPLATE
-ARTICLE_PANDOC_OPTS := --standalone --template $(ARTICLE_TEMPLATE)
+ARTICLE_PANDOC_OPTS := --standalone --template $(ARTICLE_TEMPLATE) --toc --shift-heading-level-by=1 --section-div
 endif
 
 .PHONY: all
@@ -64,23 +64,21 @@ $(INDEX_YAML): $(SERIES_MD) $(ADJUNCTS_MD) | $(TMP_DIR)
 	echo 'series:'; \
 	for f in $(sort $(SERIES_MD)); do \
 		name=$$(basename "$$f" .md); \
-		title=$$(grep -m1 '^# ' "$$f" | $(SED) -e 's/^# //' -e 's/$(SERIES_TITLE): //'); \
-		[ -z "$$title" ] && title="$$name"; \
+		title=$$(grep '^title:' "$$f") && [ $$(wc -l <<< "$$title") -eq 1 ] || { echo "Error: need exactly one title line in $$f" >&2; exit 1; }; \
 		case "$$name" in \
 			draft-*) status="draft" ;; \
 			todo-*)  status="todo" ;; \
 			*)       status="complete" ;; \
 		esac; \
-		echo "- title: \"$$title\""; \
+		echo "- $$title" | $(SED) 's/$(SERIES_TITLE): //'; \
 		echo "  href: \"$(ARTICLE_URL_PREFIX)series/$$name.html\""; \
 		echo "  status: \"$$status\""; \
 	done; \
 	echo 'adjuncts:'; \
 	for f in $(sort $(ADJUNCTS_MD)); do \
 		name=$$(basename "$$f" .md); \
-		title=$$(grep -m1 '^# ' "$$f" | $(SED) 's/^# //'); \
-		[ -z "$$title" ] && title="$$name"; \
-		echo "- title: \"$$title\""; \
+		title=$$(grep '^title:' "$$f") && [ $$(wc -l <<< "$$title") -eq 1 ] || { echo "Error: need exactly one title line in $$f" >&2; exit 1; }; \
+		echo "- $$title"; \
 		echo "  href: \"$(ARTICLE_URL_PREFIX)adjuncts/$$name.html\""; \
 	done; \
 	echo '---'; \
@@ -117,7 +115,7 @@ list:
 
 ifndef NO_GZIP
 %.gz: %
-	$(GZIP_CMD) $< > $@
+	@$(GZIP_CMD) $< > $@
 endif
 
 # Help target

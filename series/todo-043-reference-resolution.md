@@ -1,6 +1,8 @@
-# TODO: Designing a Language for Formal Verification: Reference Resolution
+---
+title: TODO Reference Resolution
+---
 
-## Introduction
+# Introduction
 
 In [Is it a Function?](link-to-04), we established how to verify function identity across representation levels - from source text through parse trees to intermediate representations. We demonstrated that the same verification principles can be applied at different abstraction levels, each with its own appropriate techniques. Now we turn to the next logical step: verifying that the atomic elements within function definitions actually refer to defined entities.
 
@@ -14,9 +16,9 @@ We'll demonstrate reference resolution across our established multi-level approa
 
 ---
 
-## Context Notes for Article 4.5
+# Context Notes for Article 4.5
 
-### Multi-Level Reference Resolution
+## Multi-Level Reference Resolution
 
 **Source Code Level:**
 - Variable names resolve to declarations within appropriate scopes
@@ -39,7 +41,7 @@ We'll demonstrate reference resolution across our established multi-level approa
 - Function calls resolve to correct entry points
 - Global variable references resolve to data section addresses
 
-### Types of References to Resolve
+## Types of References to Resolve
 
 **Variable References:**
 - Local variables within function scope
@@ -65,7 +67,7 @@ We'll demonstrate reference resolution across our established multi-level approa
 - Standard library functions
 - Platform-specific APIs
 
-### Scope and Binding Analysis
+## Scope and Binding Analysis
 
 **Lexical Scoping:**
 - Variable shadowing resolution
@@ -80,7 +82,7 @@ We'll demonstrate reference resolution across our established multi-level approa
 - Compile-time vs runtime binding
 - Static vs dynamic dispatch for method calls
 
-### Cross-Level Consistency
+## Cross-Level Consistency
 
 **Compilation Preservation:**
 - Ensure optimizations don't break reference resolution
@@ -92,7 +94,7 @@ We'll demonstrate reference resolution across our established multi-level approa
 - Preservation of reference relationships through compilation stages
 - Debug information consistency with actual references
 
-### Error Conditions
+## Error Conditions
 
 **Undefined References:**
 - Variables used before declaration
@@ -109,7 +111,7 @@ We'll demonstrate reference resolution across our established multi-level approa
 - Variable assignments with incompatible types
 - Generic type parameter violations
 
-### Verification Strategies
+## Verification Strategies
 
 **Symbol Table Construction:**
 - Build comprehensive symbol tables at each representation level

@@ -1,4 +1,6 @@
-# Are Modules Just Functions?
+---
+title: Are Modules Just Functions?
+---
 
 A deep dive into programming language design and abstraction mechanisms 
 
@@ -6,7 +8,7 @@ OCaml's sophisticated module system is often touted as one of its standout featu
 
 Let's explore this by building up from first principles.
 
-## The Traditional View
+# The Traditional View
 
 Traditionally, modules and functions have been seen as distinct concepts:
 
@@ -17,7 +19,7 @@ Traditionally, modules and functions have been seen as distinct concepts:
 
 But this distinction starts to blur when we consider that functions can return multiple values, create local scopes, and (in some languages) work with types as parameters.
 
-## Breaking Down the Barriers
+# Breaking Down the Barriers
 
 With a sufficiently powerful type system, many module features can be replicated using functions:
 
@@ -47,7 +49,7 @@ makeSet :: exists s. (
 )
 ```
 
-## The Missing Pieces
+# The Missing Pieces
 
 However, current functional languages like Haskell lack some key features that would make this equivalence more practical:
 
@@ -58,7 +60,7 @@ However, current functional languages like Haskell lack some key features that w
 
 With these features, functions could serve as a more general abstraction mechanism that subsumes many module system features.
 
-## Performance Considerations
+# Performance Considerations
 
 While one might think that function-based modules would incur runtime overhead, modern optimizers can often eliminate this through:
 
@@ -68,7 +70,7 @@ While one might think that function-based modules would incur runtime overhead, 
 
 This means the distinction between "static" modules and "dynamic" functions often disappears in the compiled code.
 
-## A Unified Future?
+# A Unified Future?
 
 This suggests an interesting direction for programming language design: unifying modules and functions into a single, more general abstraction mechanism. Imagine syntax like:
 
@@ -84,7 +86,7 @@ makeSet = scope {
 
 This would combine the ergonomics of modules with the flexibility of functions.
 
-## Conclusion
+# Conclusion
 
 While current module systems offer important practical benefits, particularly around separate compilation and code organization, their core abstraction capabilities could potentially be expressed through a sufficiently enhanced function system. This suggests that the traditional distinction between modules and functions might be more about historical accident and implementation constraints than fundamental computer science.
 
@@ -92,7 +94,9 @@ The future might lie in unifying these concepts, giving us the best of both worl
 
 What do you think? Are modules truly distinct from functions, or are they just a specialized syntax for a particular kind of functional abstraction? Let me know your thoughts below! 
 
-**License**: This article is licensed under
+# License
+
+This article is licensed under
 [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/)
 (CC BY-SA 4.0). You are free to share and adapt this material, provided you
 give appropriate credit, provide a link to the license, and indicate if changes
