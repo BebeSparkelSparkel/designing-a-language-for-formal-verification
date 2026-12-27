@@ -29,7 +29,7 @@ Propositions start with basic pieces.
 Subjects are program entities,
 like Bitcoin's Transaction Validator ($V$) or Consensus Module ($C$).
 Predicates are verifiable claims about them,
-such as $terminates$ or $is secure$.
+such as $terminates$ or $secure$.
 Together, they form Subject-Predicate Pairs (SPPs),
 the simplest form of Propositions,
 with one Subject and one Predicate and neither contain logical operators.
@@ -44,7 +44,7 @@ SPPs are our goal because they're unambiguous and provable on their own.
 
 To express Propositions precisely, I introduce a simple syntax.
 Subjects (like $V$ or $C$) go on the left,
-Predicates (like $terminates$ or $is_secure$) on the right,
+Predicates (like $terminates$ or $secure$) on the right,
 separated by a colon `:`.
 Logical operators like $\land$ ("and")
 and $\lor$ ("or") connect multiples within each side.
@@ -57,17 +57,17 @@ setting the stage for construction and transformation.
 Bitcoin developers might want to claim
 "the Transaction Validator and Consensus Module terminate and are secure."
 That's a proposition with multiple Subjects ($V$, $C$)
-and Predicates ($terminates$, $is_secure$), linked logically.
+and Predicates ($terminates$, $secure$), linked logically.
 Let's state it in a more precise way:
 
-$(V \land C) : (terminates \land is_secure)$
+$(V \land C) : (terminates \land secure)$
 
 This captures the full claim.
-Subjects $V \land C$ pair with Predicates $terminates \land is_secure$,
+Subjects $V \land C$ pair with Predicates $terminates \land secure$,
 using $\land$ for "and."
 A simpler case:
 
-- One Subject, multiple Predicates: $V : (terminates \land is_secure)$
+- One Subject, multiple Predicates: $V : (terminates \land secure)$
 - Multiple Subjects, one Predicate: $(V \land C) : terminates$
 
 These reflect natural ways to describe programs
@@ -78,7 +78,7 @@ but our scenario sticks with $\land$ for now.
 # The Challenge of Ambiguity
 
 Complex propositions can blur intent.
-In $(V \land C) : (terminates \land is_secure)$,
+In $(V \land C) : (terminates \land secure)$,
 does every Subject get every Predicate,
 or might the developer mean "$V$ terminates, and $C$ is secure"?
 Without clarity, verification could misfire.
@@ -86,8 +86,8 @@ Without clarity, verification could misfire.
 If you misread this, V might terminate while C gets hacked, breaking Bitcoin’s trust.
 Compare:
 
-- Intended: $(V \lor C) : (terminates \land is_secure)$
-- Misread: $(V : terminates) \lor (C : is_secure)$
+- Intended: $(V \lor C) : (terminates \land secure)$
+- Misread: $(V : terminates) \lor (C : secure)$
 
 Grouping with parentheses hints at the difference,
 but ambiguity lingers in loose descriptions.
@@ -99,15 +99,15 @@ Tactics are the solution for specifying the steps to transform compound
 propositions into SPPs while preserving their meaning.
 Take Bitcoin's full claim:
 
-- Input: $(V \land C) : (terminates \land is_secure)$
-- Output: $(V : terminates) \land (V : is_secure) \land (C : terminates) \land (C : is_secure)$
+- Input: $(V \land C) : (terminates \land secure)$
+- Output: $(V : terminates) \land (V : secure) \land (C : terminates) \land (C : secure)$
 
 Each SPP stands alone, ready to be proven.
 Tactics simplify Subjects and Predicates systematically.
 For a simpler case:
 
-- Input: $V : (terminates \land is_secure)$
-- Output: $(V : terminates) \land (V : is_secure)$
+- Input: $V : (terminates \land secure)$
+- Output: $(V : terminates) \land (V : secure)$
 
 Tactics adapt to structure, splitting where $\land$ appears.
 This keeps the process general, you decide how to implement it.
@@ -130,7 +130,7 @@ You will have to choose your own set of SPOs.
 **Formal Algebra**: Define rules (like: associative, commutative, and
 distributive) for how operators ($\land$, $\lor$) work with your chosen SPOs.
 This creates a grammar to ensure Subjects (e.g., $V \land C$) distribute over
-Predicates (e.g., $terminates \land is_secure$), respecting scoping (like
+Predicates (e.g., $terminates \land secure$), respecting scoping (like
 parentheses) and preserving meaning.
 
 **Tactics Algorithm**: Define an iterative or recursive step-by-step process
@@ -140,7 +140,7 @@ utilizing your algebra to reduce complex Proposition to SPPs.
 
 Bitcoin's network thrives if $V$ and $C$ terminate and stay secure.
 Verification uses Tactics to break
-$(V \land C) : (terminates \land is_secure)$
+$(V \land C) : (terminates \land secure)$
 into SPPs, which are then ready to be proven.
 However, the details of proofs are beyond the scope of this article and will
 addressed later in
@@ -150,7 +150,7 @@ addressed later in
 
 This approach balances two worlds.
 Developers write
-$(V \land C) : (terminates \land is_secure)$
+$(V \land C) : (terminates \land secure)$
 naturally, reflecting Bitcoin's needs.
 Tactics handle the split into SPPs,
 ensuring precision without burdening the user.
