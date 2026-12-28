@@ -4,7 +4,7 @@ title: Introduction and Purpose
 
 # The Problem with Current Approaches
 
-Programming language design has long been dominated by type systems. From C's primitive types to Haskell's algebraic data types to Idris's dependent types, the evolution has focused on increasingly sophisticated ways to constrain programs at compile time. Yet despite these advances, bugs persist. Security vulnerabilities multiply. And formal verification—the holy grail of software correctness—remains largely inaccessible.
+Programming language design has long been dominated by type systems. From C's primitive types to Haskell's algebraic data types to Idris's dependent types, the evolution has focused on increasingly sophisticated ways to constrain programs at compile time. Yet despite these advances, bugs persist. Security vulnerabilities multiply. And the holy grail of software correctness, formal verification, remains largely inaccessible.
 
 Why? Because **types are merely poor implementations of proofs**.
 
@@ -90,7 +90,7 @@ This series doesn't claim to solve these theoretical challenges. Instead, it pro
 
 The ultimate goal is not to design yet another academic proof assistant, but to explore the architecture of a practical programming language where verification is integrated into everyday development. Where properties that matter can be expressed and proven without switching tools or mental models. Where the gap between specification and implementation narrows.
 
-By rethinking how programs express meaning and how that meaning is verified, we can create better tools for building correct software—tools accessible to more than just verification specialists.
+By rethinking how programs express meaning and how that meaning is verified, we can create better tools for building correct software that are accessible to more than just verification specialists.
 
 In the next article {{01_core_elements}}, we'll explore the core elements of this verification system in depth, establishing the foundation upon which everything else will build.
 
