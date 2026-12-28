@@ -113,7 +113,7 @@ GITHUB_BLOB := https://github.com/BebeSparkelSparkel/designing-a-language-for-fo
 # General rule for converting Markdown to HTML
 $(DEST_DIR)/%.html: %.md $(REFS_JSON) $(ARTICLE_TEMPLATE) | $(DEST_DIRS)
 	@echo "Converting $< to $@"
-	@$(MACRO_SUBSTITUTE) --substitutions $(REFS_JSON) --input $< | \
+	@$(BWRENDER) -P 2 -d $(REFS_JSON) -i $< | \
 		$(SED) 's/\\\(\\[{}]\)/\1/g' | \
 		$(SED) -E '/Source on GitHub/!s,$(GITHUB_BLOB)/(series|adjuncts)/([^) ]*)\.md,$(ARTICLE_URL_PREFIX)\1/\2.html,g' | \
 		$(SED) -f mark-code-block-newlines.sed | \
