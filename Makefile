@@ -34,12 +34,27 @@ endif
 PANDOC ?= pandoc
 SED ?= sed
 TR ?= tr
+JQ ?= jq
 
 # pandoc build options
 PANDOC_OPTS += --ascii -f gfm -t html
 ifdef ARTICLE_TEMPLATE
 ARTICLE_PANDOC_OPTS := --standalone --template $(ARTICLE_TEMPLATE) --toc --shift-heading-level-by=1 --section-div
 endif
+
+# Cross-reference macros
+# Each article gets an identifier: its filename without .md and without any draft- or todo- prefix.
+# In markdown: {{{identifier}}} is a titled link, {{{identifier.href}}} and {{{identifier.title}}} are the parts.
+REFS_JSON := $(TMP_DIR)/formal-verification-refs.json
+REFS_STAMP := $(REFS_JSON).stamp
+REFS_JQ := 'map(.id |= gsub("-"; "_")) \
+  | group_by(.id) \
+  | map(if length > 1 \
+        then error("duplicate identifier \(.[0].id): \(map(.file) | join(", "))") \
+        else .[0] end) \
+  | map({(.id): {"\#string_source": "link", title, href, status, \
+                 link: "[\(.title)](\(.href))"}}) \
+  | add'
 
 .PHONY: all
 all: $(ALL_HTML) $(ALL_HTML_GZIP)
@@ -50,9 +65,35 @@ $(DEST_DIRS):
 
 .PHONY: clean
 clean:
-	rm -f $(SERIES_DEST)/*.html
-	rm -f $(ADJUNCTS_DEST)/*.html
-	rm -f $(INDEX_HTML) $(INDEX_YAML)
+	rm -f $(SERIES_DEST)/*.html \
+	      $(ADJUNCTS_DEST)/*.html \
+	      $(INDEX_HTML) $(INDEX_YAML) \
+	      $(REFS_JSON) $(REFS_STAMP) \
+
+# The directories are prerequisites because a rename (status change) keeps the file's mtime.
+# The JSON is only replaced when it differs, so editing prose does not rebuild every article.
+# The stamp records the last check, so the check is not repeated until a source changes.
+# FORCE redoes the check if the JSON is missing but the stamp is not.
+$(REFS_JSON): $(REFS_STAMP) ;
+$(REFS_STAMP): $(ALL_MD) $(SERIES_DIR) $(ADJUNCTS_DIR) $(if $(wildcard $(REFS_JSON)),,FORCE) | $(TMP_DIR)
+	@echo 'Checking $(REFS_JSON)'
+	@for f in $(sort $(ALL_MD)); do \
+		name=$$(basename "$$f" .md); \
+		case "$$name" in \
+			draft-*) status=draft;     id=$${name#draft-} ;; \
+			todo-*)  status=todo;      id=$${name#todo-} ;; \
+			*)       status=published; id=$$name ;; \
+		esac; \
+		case "$$f" in $(ADJUNCTS_DIR)/*) id=adj_$$id ;; esac; \
+		title=$$($(SED) -n 's/^title: *//p' "$$f"); \
+		[ -n "$$title" ] && [ $$(wc -l <<< "$$title") -eq 1 ] || { echo "Error: need exactly one title line in $$f" >&2; exit 1; }; \
+		$(JQ) -n --arg id "$$id" --arg file "$$f" --arg title "$$title" --arg status "$$status" \
+			--arg href "$(ARTICLE_URL_PREFIX)$${f%.md}.html" '$$ARGS.named'; \
+	done | $(JQ) -s $(REFS_JQ) > $(REFS_JSON).tmp
+	@if cmp -s $(REFS_JSON).tmp $(REFS_JSON); then rm $(REFS_JSON).tmp; else mv $(REFS_JSON).tmp $(REFS_JSON); fi
+	@touch $@
+
+FORCE:
 
 # Index: generate YAML metadata from markdown sources
 $(INDEX_YAML): $(SERIES_MD) $(ADJUNCTS_MD) | $(TMP_DIR)
@@ -93,9 +134,9 @@ $(INDEX_HTML): $(INDEX_TEMPLATE) $(INDEX_YAML) $(SERIES_HTML) $(ADJUNCTS_HTML) |
 GITHUB_BLOB := https://github.com/BebeSparkelSparkel/designing-a-language-for-formal-verification/blob/master
 
 # General rule for converting Markdown to HTML
-$(DEST_DIR)/%.html: %.md $(ARTICLE_TEMPLATE) | $(DEST_DIRS)
+$(DEST_DIR)/%.html: %.md $(REFS_JSON) $(ARTICLE_TEMPLATE) | $(DEST_DIRS)
 	@echo "Converting $< to $@"
-	@ cat $< | \
+	@$(MACRO_SUBSTITUTE) --substitutions $(REFS_JSON) --input $< | \
 		$(SED) 's/\\\(\\[{}]\)/\1/g' | \
 		$(SED) -E '/Source on GitHub/!s,$(GITHUB_BLOB)/(series|adjuncts)/([^) ]*)\.md,$(ARTICLE_URL_PREFIX)\1/\2.html,g' | \
 		$(SED) -f mark-code-block-newlines.sed | \
@@ -113,6 +154,11 @@ list:
 	@echo "Available Adjunct Documents:"
 	@for file in $(ADJUNCTS_MD); do echo "  $$file"; done
 
+# List macro names and the paths {{{name.href}}} expands to
+.PHONY: list-macros
+list-macros: $(REFS_JSON)
+	@$(JQ) -r 'to_entries[] | "\(.key) \(.value.href)"' $< | column -t
+
 ifndef NO_GZIP
 %.gz: %
 	@$(GZIP_CMD) $< > $@
@@ -125,4 +171,5 @@ help:
 	@echo "  all            - Convert all markdown files to HTML in the build directory"
 	@echo "  clean          - Remove build directory"
 	@echo "  list           - List all available markdown files"
+	@echo "  list-macros    - List article macro names and their paths"
 	@echo "  help           - Show this help message"

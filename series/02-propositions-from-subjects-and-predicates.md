@@ -2,7 +2,7 @@
 title: Propositions from Subjects and Predicates
 ---
 
-In [Core Elements](https://github.com/BebeSparkelSparkel/designing-a-language-for-formal-verification/blob/master/series/01-core-elements.md),
+In {{01_core_elements}},
 I introduced Subjects, Predicates, Propositions, and Tactics as the foundation.
 Now, I will explore how to construct expressive Propositions from complex
 many-to-many relations of Subjects (program entities) and Predicates (their
@@ -144,7 +144,7 @@ $(V \land C) : (terminates \land secure)$
 into SPPs, which are then ready to be proven.
 However, the details of proofs are beyond the scope of this article and will
 addressed later in
-[Designing a Language for Formal Verification: Tactically Utilizing Theorems in Proofs](https://github.com/BebeSparkelSparkel/designing-a-language-for-formal-verification/blob/master/series/3-tactics-as-proof.md).
+{{03_tactics_as_proof}}.
 
 # Design Implications and User Experience
 
@@ -171,14 +171,14 @@ While I've laid the groundwork for constructing expressive propositions and
 transforming them into provable Subject-Predicate Pairs, the journey doesn't
 end here.
 Stay tuned for more: I'll dive deeper into
-[crafting robust Subjects](https://github.com/BebeSparkelSparkel/designing-a-language-for-formal-verification/blob/master/series/13-constructing-subjects.md),
-[defining precise Predicates](https://github.com/BebeSparkelSparkel/designing-a-language-for-formal-verification/blob/master/series/16-constructing-predicates.md),
+{{013_constructing_subjects}},
+{{016_constructing_predicates}},
 and
-[refining Propositions](https://github.com/BebeSparkelSparkel/designing-a-language-for-formal-verification/blob/master/series/3-tactics-as-proof.md)
+{{03_tactics_as_proof}}
 in upcoming articles.
 Plus, I'm putting the finishing touches on a piece that ties it all together,
 unveiling how
-[Tactics harness theorems to power rigorous proofs](https://github.com/BebeSparkelSparkel/designing-a-language-for-formal-verification/blob/master/series/018-constructing-propositions.md).
+{{018_constructing_propositions}}.
 The bridge between human intuition and machine-checked verification is just
 beginning to take shape!
 
@@ -187,7 +187,7 @@ Share your thoughts, critiques, or ideas in the comments.
 I'd love to hear how this framework resonates with you and where you'd like it
 to go next.
 
-[Source on GitHub](https://github.com/BebeSparkelSparkel/designing-a-language-for-formal-verification/blob/master/series/2-propositions-from-subjects-and-predicates.md)
+{{02_propositions_from_subjects_and_predicates}}
 
 # License
 

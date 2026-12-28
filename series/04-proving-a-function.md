@@ -13,8 +13,8 @@ By choosing this straightforward verification target,
 we can establish clear design methods and patterns without getting lost in complexity.
 
 This approach builds on the theoretical foundation established in
-[Core Elements](https://github.com/BebeSparkelSparkel/designing-a-language-for-formal-verification/blob/master/series/01-core-elements.md) and
-[Propositions from Subjects and Predicates](https://github.com/BebeSparkelSparkel/designing-a-language-for-formal-verification/blob/master/series/02-propositions-from-subjects-and-predicates.md),
+{{01_core_elements}} and
+{{02_propositions_from_subjects_and_predicates}},
 providing our first concrete application of the proposition-based verification framework.
 
 # Parse Tree
@@ -228,7 +228,7 @@ The verification question therefore changes from "Does this declare a function?"
 This shift represents a move from structural verification to translated behavioral verification.
 However, this behavioral verification is fundamentally different from the identity verification that is being addressed in this article.
 For comprehensive verification across representation levels, including machine code, see
-[Cross Representation Propositions](https://github.com/BebeSparkelSparkel/designing-a-language-for-formal-verification/blob/master/series/09-cross-representation-propositions.md),
+{{09_cross_representation_propositions}},
 which addresses how to establish relationships between high-level function declarations and their low-level implementations.
 
 # Conclusion

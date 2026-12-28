@@ -92,7 +92,7 @@ The ultimate goal is not to design yet another academic proof assistant, but to 
 
 By rethinking how programs express meaning and how that meaning is verified, we can create better tools for building correct software—tools accessible to more than just verification specialists.
 
-In the next article [Core Elements](https://github.com/BebeSparkelSparkel/designing-a-language-for-formal-verification/blob/master/series/01-core-elements.md), we'll explore the core elements of this verification system in depth, establishing the foundation upon which everything else will build.
+In the next article {{01_core_elements}}, we'll explore the core elements of this verification system in depth, establishing the foundation upon which everything else will build.
 
 # License
 
