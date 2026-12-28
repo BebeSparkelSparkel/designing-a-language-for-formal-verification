@@ -25,7 +25,7 @@ handle such demands.
 
 # Recap: Subjects, Predicates, and Subject-Predicate Pairs
 
-Propositions start with basic pieces.
+Propositions are made of subjects and predicates.
 Subjects are program entities,
 like Bitcoin's Transaction Validator ($V$) or Consensus Module ($C$).
 Predicates are verifiable claims about them,
@@ -39,6 +39,7 @@ Here is an SPP from our Bitcoin case: $V : terminates$
 This says "the Transaction Validator terminates,"
 a single, clear unit ready for verification.
 SPPs are our goal because they're unambiguous and provable on their own.
+Algebra is used to manipulate a complex proposition into SPPs.
 
 # Proposition Syntax
 
@@ -65,15 +66,15 @@ $(V \land C) : (terminates \land secure)$
 This captures the full claim.
 Subjects $V \land C$ pair with Predicates $terminates \land secure$,
 using $\land$ for "and."
-A simpler case:
+Simpler cases:
 
 - One Subject, multiple Predicates: $V : (terminates \land secure)$
 - Multiple Subjects, one Predicate: $(V \land C) : terminates$
 
 These reflect natural ways to describe programs
 flexible, expressive, and tied to real needs like Bitcoin's reliability.
-Logical operators like $\lor$ or $\neg$ could extend this further,
-but our scenario sticks with $\land$ for now.
+Logical operators like $\lor$ ("or") or $\neg$ ("not") could extend this further,
+but our scenario sticks with $\land$ ("and") for now.
 
 # The Challenge of Ambiguity
 
@@ -83,11 +84,11 @@ does every Subject get every Predicate,
 or might the developer mean "$V$ terminates, and $C$ is secure"?
 Without clarity, verification could misfire.
 
-If you misread this, V might terminate while C gets hacked, breaking Bitcoin’s trust.
+If you misread this, both checks could pass while $V$ gets hacked and $C$ never terminates, breaking Bitcoin’s trust.
 Compare:
 
-- Intended: $(V \lor C) : (terminates \land secure)$
-- Misread: $(V : terminates) \lor (C : secure)$
+- Intended: $(V \land C) : (terminates \land secure)$
+- Misread: $(V : terminates) \land (C : secure)$
 
 Grouping with parentheses hints at the difference,
 but ambiguity lingers in loose descriptions.
@@ -128,8 +129,8 @@ In fact there are probably many, and the appendix covers this in detail.
 You will have to choose your own set of SPOs.
 
 **Formal Algebra**: Define rules (like: associative, commutative, and
-distributive) for how operators ($\land$, $\lor$) work with your chosen SPOs.
-This creates a grammar to ensure Subjects (e.g., $V \land C$) distribute over
+distributive) for how operators ($\land$, $\lor$, etc.) work with your chosen SPOs.
+This creates an algebra thet determines when Subjects (e.g., $V \land C$) distribute over
 Predicates (e.g., $terminates \land secure$), respecting scoping (like
 parentheses) and preserving meaning.
 
