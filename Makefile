@@ -22,7 +22,6 @@ ALL_MD := $(SERIES_MD) $(ADJUNCTS_MD)
 
 # Convert paths to build HTML files
 INDEX_HTML ?= $(DEST_DIR)/index.html
-INDEX_YAML := $(TMP_DIR)/formal-verification-index.yaml
 SERIES_HTML := $(patsubst $(SERIES_DIR)/%.md,$(SERIES_DEST)/%.html,$(SERIES_MD))
 ADJUNCTS_HTML := $(patsubst $(ADJUNCTS_DIR)/%.md,$(ADJUNCTS_DEST)/%.html,$(ADJUNCTS_MD))
 ALL_HTML := $(INDEX_HTML) $(SERIES_HTML) $(ADJUNCTS_HTML)
@@ -67,7 +66,7 @@ $(DEST_DIRS):
 clean:
 	rm -f $(SERIES_DEST)/*.html \
 	      $(ADJUNCTS_DEST)/*.html \
-	      $(INDEX_HTML) $(INDEX_YAML) \
+	      $(INDEX_HTML) \
 	      $(REFS_JSON) $(REFS_STAMP) \
 
 # The directories are prerequisites because a rename (status change) keeps the file's mtime.
@@ -95,40 +94,18 @@ $(REFS_STAMP): $(ALL_MD) $(SERIES_DIR) $(ADJUNCTS_DIR) $(if $(wildcard $(REFS_JS
 
 FORCE:
 
-# Index: generate YAML metadata from markdown sources
-$(INDEX_YAML): $(SERIES_MD) $(ADJUNCTS_MD) | $(TMP_DIR)
-	@echo 'Generating $@'
-	@{ \
-	echo '---'; \
-	echo 'title: $(SERIES_TITLE)'; \
-	echo 'intro_href: "$(ARTICLE_URL_PREFIX)series/00-introduction.html"'; \
-	echo 'series:'; \
-	for f in $(sort $(SERIES_MD)); do \
-		name=$$(basename "$$f" .md); \
-		title=$$(grep '^title:' "$$f") && [ $$(wc -l <<< "$$title") -eq 1 ] || { echo "Error: need exactly one title line in $$f" >&2; exit 1; }; \
-		case "$$name" in \
-			draft-*) status="draft" ;; \
-			todo-*)  status="todo" ;; \
-			*)       status="complete" ;; \
-		esac; \
-		echo "- $$title" | $(SED) 's/$(SERIES_TITLE): //'; \
-		echo "  href: \"$(ARTICLE_URL_PREFIX)series/$$name.html\""; \
-		echo "  status: \"$$status\""; \
-	done; \
-	echo 'adjuncts:'; \
-	for f in $(sort $(ADJUNCTS_MD)); do \
-		name=$$(basename "$$f" .md); \
-		title=$$(grep '^title:' "$$f") && [ $$(wc -l <<< "$$title") -eq 1 ] || { echo "Error: need exactly one title line in $$f" >&2; exit 1; }; \
-		echo "- $$title"; \
-		echo "  href: \"$(ARTICLE_URL_PREFIX)adjuncts/$$name.html\""; \
-	done; \
-	echo '---'; \
-	} > $@
- 
-# Index: render YAML through pandoc template
-$(INDEX_HTML): $(INDEX_TEMPLATE) $(INDEX_YAML) $(SERIES_HTML) $(ADJUNCTS_HTML) | $(DEST_DIR)
+# Index: reshape the refs JSON into pandoc metadata and render the template
+INDEX_JQ := '[.[]] | sort_by(.href) \
+  | { title: $$series_title, \
+      intro_href: "\($$prefix)series/00-introduction.html", \
+      series: map(select(.href | startswith("\($$prefix)series/")) \
+                  | .status |= sub("published"; "complete")), \
+      adjuncts: map(select(.href | startswith("\($$prefix)adjuncts/")) | del(.status)) }'
+
+$(INDEX_HTML): $(INDEX_TEMPLATE) $(REFS_JSON) | $(DEST_DIR)
 	@echo "Generating $@"
-	@$(PANDOC) --standalone --template $(INDEX_TEMPLATE) -f markdown -t html $(INDEX_YAML) > $@
+	@$(JQ) --arg series_title '$(SERIES_TITLE)' --arg prefix '$(ARTICLE_URL_PREFIX)' $(INDEX_JQ) $(REFS_JSON) | \
+		$(PANDOC) --standalone --template $(INDEX_TEMPLATE) --metadata-file=/dev/stdin -f markdown -t html /dev/null > $@
 
 # The markdown sources link to sibling articles with their GitHub URLs so the links work when the sources are viewed on GitHub. When building the site, those links are rewritten to the built HTML under ARTICLE_URL_PREFIX. Lines containing "Source on GitHub" keep their GitHub URL.
 GITHUB_BLOB := https://github.com/BebeSparkelSparkel/designing-a-language-for-formal-verification/blob/master
